@@ -1,0 +1,6 @@
+\begin{tikzpicture}[]
+\begin{axis}[width=10.5cm, height=6.4cm, tick label style={font=\small}, legend style={font=\small, draw=none, fill=none}, ymode=log, xlabel={$\beta$}, ylabel={largest $|E^{\rm exact}_n-E^{\rm model}_n|$}, legend pos=north east]
+\addplot[thick, mark=*, blue!70!black] coordinates {(1,0.028080123) (1.2,0.0064142799) (1.4,0.0015288977) (1.6,0.00039024795) (1.8,0.00010604333) (2,3.0944886e-05) (2.2,1.0262703e-05) (2.4,4.4003883e-06) (2.6,3.3524534e-06)}; \addlegendentry{computed}
+\addplot[dashed, black] coordinates {(1,0.016853309) (1.2,0.0050761192) (1.4,0.0015288977) (1.6,0.00046049515) (1.8,0.00013869847) (2,4.1775177e-05) (2.2,1.2582442e-05)}; \addlegendentry{$e^{-6\beta}$}
+\end{axis}
+\end{tikzpicture}

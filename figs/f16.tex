@@ -1,0 +1,10 @@
+\begin{tikzpicture}[line cap=round]
+\draw[->] (0,0) -- (7,0) node[right]{$\beta$};
+\draw[->] (0,0) -- (0,4) node[above]{$\kappa$};
+\fill[red!22] (2.2,0) -- plot[domain=2.2:6.6, samples=40] (\x, {3.4*exp(-0.75*(\x-2.2))}) -- (6.6,0) -- cycle;
+\draw[red!75!black, very thick] plot[domain=2.2:6.6, samples=40] (\x, {3.4*exp(-0.75*(\x-2.2))});
+\draw[dashed, very thick] plot[domain=2.2:6.6, samples=40] (\x, {3.6*exp(-0.34*(\x-2.2))});
+\draw[dotted] (2.2,0) -- (2.2,3.9) node[above]{$\beta_0$};
+\node[align=center] at (8.0,.6) {shaded: proved, $\kappa\le c_0e^{-8\beta}$};
+\node[align=left] at (7.4,2.6) {dashed: the particle picture\\suggests a bound state\\above the shaded region too};
+\end{tikzpicture}

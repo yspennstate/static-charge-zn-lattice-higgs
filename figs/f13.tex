@@ -1,0 +1,17 @@
+\begin{tikzpicture}[loop/.style={circle, draw=blue!70!black, very thick}, cl/.style={rectangle, draw=orange!85!black, very thick}]
+\node[loop] (g0) at (0,0) {$\gamma_0$};
+\node[cl] (x1) at (-1.8,-1.1) {$X_1$};
+\node[cl] (x2) at (1.8,-1.1) {$X_2$};
+\node[loop] (g1) at (-2.7,-2.2) {$\gamma_1$};
+\node[loop] (g2) at (-.9,-2.2) {$\gamma_2$};
+\node[loop] (g3) at (1.8,-2.2) {$\gamma_3$};
+\node[cl] (x3) at (1.8,-3.3) {$X_3$};
+\node[loop] (g4) at (1.8,-4.4) {$\gamma_4$};
+\draw (g0) -- (x1);
+\draw (g0) -- (x2);
+\draw (x1) -- (g1);
+\draw (x1) -- (g2);
+\draw (x2) -- (g3);
+\draw (g3) -- (x3);
+\draw (x3) -- (g4);
+\end{tikzpicture}

@@ -1,0 +1,868 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{tikz,pgfplots,booktabs,longtable,caption}
+\usetikzlibrary{decorations.pathreplacing}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\hypersetup{pdftitle={A static charge with a ground state in the ZN lattice Higgs model},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\raggedbottom
+\usepackage[section]{placeins}
+
+\makeatletter
+\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title[A static charge with a ground state]{A static charge with a ground state in the $\Z_N$ lattice Higgs model}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG
+Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{Primary 81T25, 82B20; Secondary 46L60, 81T13}
+\keywords{lattice gauge theory, Higgs model, free charge phase, static charge, bound state, cluster expansion}
+
+\pagestyle{plain}
+\date{29 December 2026}
+\begin{document}
+\begin{abstract}
+Barata and Nill conjectured that in the free charge phase of the $2+1$ dimensional $\Z_N$ lattice Higgs model the
+transfer matrix with a static charge, acting in a sector whose total charge differs from that of the static charge, has
+no eigenvector at the top of its spectrum. We prove that for every $N$, with cosine actions, there is an open set of
+couplings, with the matter coupling very small compared with the density of vortices, where such an eigenvector does
+exist. A dynamical charge
+sitting on the static one makes a neutral object, which the fluctuating magnetic flux does not see, while two separated
+charges each cost energy, and when the charge is heavy this energy wins over its motion. It follows that the Bricmont--Fr\"ohlich string correlation decays there without any power correction. By duality
+the same holds for a static magnetic vortex, in a different part of the free charge phase. We compare this picture with
+exact diagonalisation of small lattices, with no fitted parameter.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+In a lattice gauge theory with matter one can put an external charge at a point and ask for the lowest energy state
+in its presence. Two things can happen. The dynamical matter can attach itself to the external charge, or it can stay
+away, in which case the bottom of the spectrum belongs to a continuum of moving particles and no state attains it.
+Barata and Nill \cite{BN} built charged sectors of the $\Z_N$ Higgs model in the free charge phase and wanted to show
+that sectors with different total electric charge are inequivalent. They proved that sectors with equal total charge
+are equivalent \cite[Theorem 3.3.3]{BN}, and formulated
+
+\medskip\noindent\textbf{Conjecture 3.3.4 of \cite{BN}.} \emph{If $q_\rho\neq q_{\rho'}$ then $\|T_\rho(\rho')\|$ is
+not an eigenvalue of $T_\rho(\rho')$.}
+
+\medskip\noindent \phantomsection\label{n:01}Here $T_\rho(\rho')$ is the transfer matrix with external charge distribution $\rho'$ in the Hilbert
+space belonging to $\rho$, and $q_\rho$ is the total charge. We prove that for $\rho$ the vacuum and $\rho'$ one
+electric charge at the origin, $\|T_\rho(\rho')\|$ is an eigenvalue when the gauge coupling $\beta$ is large and the
+matter coupling is small enough. For $N=2$ it suffices that $\kappa=\tanh b$, where $b$ is the matter coupling, is at
+most a constant times $e^{-8\beta}$ (\cref{thm:main}); the general case, with cosine actions, is \cref{thm:zn}.
+
+\paragraph{The idea.} For small $b$ the dynamical charge is heavy and hardly moves. Its position $x$ relative to the
+static charge behaves like a lattice particle. When $x$ is the position of the static charge the two together are
+neutral. When they are apart, each charge is affected by small closed loops of magnetic flux around it, which pick up
+the sign $-1$ on going around it, and this lowers its weight (\cref{fig:cartoon}). So the particle sees a potential
+which is zero at one site and positive elsewhere, and it binds there (\cref{fig:spectrum}). The theorem makes this
+rigorous by a cluster expansion in part of the region of \cref{fig:phase}.
+
+\begin{figure}[ht]\centering
+\input{figs/f14}
+\caption{Left: the dynamical charge (blue) on the static charge (red). Right: the two apart. Orange
+circles are small fluctuations of magnetic flux; those around a single charge (large rings) change its energy. A
+composite at one site is neutral and no such ring is felt.}\label{fig:cartoon}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f15}
+\caption{Spectrum with one static charge. The isolated level lies below the continuum of states in
+which the dynamical charge has left.}\label{fig:spectrum}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f16}
+\caption{Schematic couplings. \cref{thm:main} covers the shaded region $\beta\ge\beta_0$, $\kappa\le
+c_0e^{-8\beta}$. The one-particle picture of \cref{sec:picture} suggests that the bound state persists above it.}\label{fig:phase}
+\end{figure}
+
+\paragraph{What was known.} The quantity we control, the correlation $G(n)$ of a time-like string of length $n$, was
+introduced by Bricmont and Fr\"ohlich \cite{BF} to distinguish phases. Fredenhagen and Marcu constructed charged
+states of the $\Z_2$ model, in its free charge phase, as limits of dipole states of uniformly bounded
+energy \cite{FM83}, and proposed a confinement criterion \cite{FM86}. Binding and unbinding of charges in the deconfinement phase of gauge
+theories with discrete groups is also discussed in \cite{BF87}. Our result is a proof that the statement of Conjecture 3.3.4
+fails for the couplings of \cref{thm:main,thm:zn}. The conjecture was offered by its authors as a route to inequivalence of sectors and not
+as a proven fact; they note that they had not tried to prove it \cite[Section 3.3]{BN}.
+
+\paragraph{Decay of the string.} Bricmont and Fr\"ohlich \cite{BF} proposed the behaviour of $G(n)$, pure exponential
+or exponential with a power of $n$, as a test which separates the phases. Forsstr\"om \cite[Theorem 1.1]{Fo} proved
+that for small $\kappa$ there is a power correction $n^{-d/2}$ in a limit where $\beta$ grows with the length so
+that $ne^{-4d\beta}$ stays bounded (the $\beta$ of \cite{Fo} is half of ours, the plaquettes being counted with both
+orientations), and pure exponential behaviour is proved in the confinement and Higgs regime \cite{FoP}. The
+introduction of \cite{Fo} says that one might expect a phase with power corrections at least for $\beta$ large and
+$\kappa$ small. \cref{thm:main}, with the remark on higher dimensions after its proof, shows that at fixed large $\beta$ and
+$\kappa\le ce^{-4d\beta}$ there is no power correction. The two statements are compatible because Forsstr\"om keeps
+$\kappa$ fixed while $\beta$ grows, which leaves the range $\kappa\le ce^{-4d\beta}$. In $2+1$ dimensions the
+particle picture of \cref{sec:picture} connects them: the bound state is felt only at lengths large compared with
+$e^{8\beta}$, and below that the dynamical charge moves as if free
+(\cref{fig:string}). So $G(n)$ can be purely exponential at couplings where electrically charged states exist
+\cite{FM83,BN}. 
+\paragraph{Plan.} \cref{sec:model} fixes the model and states the theorem. \cref{sec:loops} writes $G(n)$ as a sum
+over closed paths of the charge, \cref{sec:vortex} treats the magnetic fluctuations, and
+\cref{sec:polymer,sec:proof} give the cluster expansion and the proof. These sections treat $N=2$, and
+\cref{sec:zn} gives the changes for general $N$. \cref{sec:picture} explains the one-particle
+picture and tests it numerically, \cref{sec:experiment} suggests a measurement, and \cref{sec:open} lists open
+problems. Symbols are listed in the \hyperref[app:notation]{table of notation} at the end.
+
+\section{The model and the statement}\label{sec:model}
+\phantomsection\label{n:02}Let $\Z^3=\Z^2\times\Z$, the last coordinate being time. To each link $l$ belongs $s_l=\pm1$ and to each set $A$ of
+links the product $s_A=\prod_{l\in A}s_l$. In unitary gauge the $\Z_2$ Higgs model on a box $\Lambda$ is the measure
+proportional to
+\[
+\exp\Big(\beta\sum_ps_{\partial p}+b\sum_ls_l\Big),
+\]
+\phantomsection\label{n:03}where $p$ runs over the plaquettes and $\partial p$ is the set of four links of $p$ (\cref{fig:model}). We put
+$\kappa=\tanh b$. \phantomsection\label{n:04}Let $\av{s_A}$ be the limit of the expectation values as $\Lambda\uparrow\Z^3$; it exists and is the
+supremum over $\Lambda$ by Griffiths' inequalities.
+\begin{figure}[ht]\centering
+\input{figs/f01}
+\caption{The variables: a sign $s_l$ on every link, a weight for each plaquette product $s_{\partial p}$
+(shaded) and a weight $b$ for each link.}\label{fig:model}
+\end{figure}
+
+Let \phantomsection\label{n:05}$P_n$ be the set of the $n$ time-like links from $(0,0)$ to $(0,n)$ (\cref{fig:static}) and
+\[
+G(n)=\av{s_{P_n}}.
+\]
+In the notation of \cite{BN} the transfer matrix with one static charge at the origin, acting in the vacuum Hilbert
+\phantomsection\label{n:T0}space, is $T=T_0(\delta_0)=Q_H(0)\,T_0\,Q_H(0)^*$, where $T_0$ is the vacuum transfer matrix and $Q_H(0)$ the Higgs
+field at the origin \cite[(3.6), (3.7), (3.18)]{BN}. It is positive, and $(\Omega,T^n\Omega)=G(n)$ for the vacuum
+vector $\Omega$.
+\begin{figure}[ht]\centering
+\input{figs/f02}
+\caption{A static charge is inserted by the product of $s_l$ over the time-like links $P_n$.}\label{fig:static}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{n:06}There are $\beta_0$ and $c_0>0$ such that for all $\beta\ge\beta_0$ and $0<\kappa\le c_0e^{-8\beta}$:
+\begin{enumerate}
+\item[(a)] there are constants $C_*,\lambda,\eta>0$, depending on $\beta$ and $\kappa$, with
+$G(n)=C_*\lambda^n\,(1+O(e^{-\eta n}))$;
+\item[(b)] $\lambda=\|T\|$, and $\lambda$ is an eigenvalue of $T$.
+\end{enumerate}
+In particular the statement of Conjecture 3.3.4 of \cite{BN} is false for these couplings.
+\end{theorem}
+
+The couplings are among those for which the conjecture is made: in the notation of \cite[(2.21)--(2.24)]{BN} one has
+$g(1)=e^{-2\beta}$ and $h(1)=\kappa$, both small, which places them in the free charge phase.
+
+\cref{thm:main} does not make the two sectors equivalent. Electrically charged states of the $\Z_2$ model, lying
+outside the vacuum sector by definition, were constructed by Fredenhagen and Marcu \cite{FM83}, as recalled in
+\cite[Sections 1 and 3.1]{BN}. The eigenvector found here lives in the
+vacuum Hilbert space and contains a dynamical charge, so that $\lambda$ is of the order of $\kappa$. What fails is
+the particular route to inequivalence through Conjecture 3.3.4.
+
+A power of $n$ multiplying $\lambda^n$ is what one expects when the dynamical charge is free to leave
+\cite{BF,BN}. Part (a) says there is none.
+
+\section{Closed paths of the charge}\label{sec:loops}
+A \emph{cycle} is a set of links with even degree at every site. \phantomsection\label{n:07}To expand in $\kappa$ with the gauge field still
+fluctuating, let $\Lambda\subset M$ be two boxes, put the gauge coupling $\beta$ on the plaquettes of $M$ and the
+matter coupling $b$ on the links of $\Lambda$ only, and let $W_M(C)$ be the expectation of $s_C$ at $b=0$.
+
+\begin{lemma}\label{lem:loop}
+For every set $A\subset\Lambda$ of links, in this finite model
+\[
+\av{s_A}_{M,\Lambda}=\frac{\sum_{C}\kappa^{|C+A|}\,W_M(C)}{\sum_{C}\kappa^{|C|}\,W_M(C)},
+\]
+the sums over cycles $C\subset\Lambda$, and $+$ being the symmetric difference.
+\end{lemma}
+\begin{proof}
+Write $\exp(bs)=\cosh b\,(1+\kappa s)$ and expand the product over the links of $\Lambda$: the numerator becomes a sum
+over sets $S\subset\Lambda$ of $\kappa^{|S|}\av{s_Ss_A}_{b=0}$. Gauge invariance of the measure at $b=0$ makes this
+vanish unless $C=S+A$ is a cycle.
+\end{proof}
+
+By Griffiths' inequalities $\av{s_A}_{M,\Lambda}$ increases in $M$ and in $\Lambda$, so its limit is $\av{s_A}$, and we
+may let $M\to\Z^3$ first. Then $W_M(C)$ increases to the Wilson loop $W(C)\ge0$ of the pure gauge theory. A cycle
+$C\subset\Lambda$ is the path of dynamical charges; \cref{fig:walk} shows how one charge following a path away from
+$P_n$ corresponds to $C=\text{path}+P_n$. We obtain $\av{s_{P_n}}_{\Z^3,\Lambda}=\kappa^nZ(P_n)/Z(\emptyset)$, where
+\[
+\phantomsection\label{n:eA}Z(A)=\sum_{C\subset\Lambda\ \mathrm{cycle}}\kappa^{e_A(C)}\,W(C),\qquad e_A(C)=|C\setminus A|-|C\cap A|.
+\]
+\begin{figure}[ht]\centering
+\input{figs/f03}
+\caption{Left: the dynamical charge leaves the static one and returns (blue). Right: the corresponding cycle
+$C$, the symmetric difference of the path and $P_n$. The dashed link, common to both, is not in $C$.}\label{fig:walk}
+\end{figure}
+
+A cycle is in a unique way the union of connected cycles, no two sharing a site, which we call \emph{loops}
+(\cref{fig:decomp}), and the \emph{excess} $e_A$ adds over them.
+\begin{figure}[ht]\centering
+\input{figs/f04}
+\caption{A cycle made of two loops. $\gamma_1$ uses links of the static line (dashed), $\gamma_2$ does
+not.}\label{fig:decomp}
+\end{figure}
+
+\begin{lemma}\label{lem:excess}
+Let $A=P_n$ or the whole time line $\{0\}\times\Z$, and let $\gamma$ be a loop using a link of $A$. Then
+$e_A(\gamma)\ge2$.
+\end{lemma}
+\begin{proof}
+A cycle crosses the set of time-like links between times $k$ and $k+1$ an even number of times (\cref{fig:parity}). So
+for each link of $\gamma\cap A$ there is another time-like link of $\gamma$ at the same step, not in $A$. Since
+$\gamma$ is not contained in the line, it also has at least two space-like links.
+\end{proof}
+\begin{figure}[ht]\centering
+\input{figs/f05}
+\caption{Loops using the static line (dashed) and their excess: the number of links off the line minus the
+number on it.}\label{fig:excess}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f06}
+\caption{A closed path pierces a time slice an even number of times.}\label{fig:parity}
+\end{figure}
+
+\begin{example}
+The loops of excess $2$ are ladders: one space-like link out, a straight run of length $h$ beside the static line, one
+space-like link back (\cref{fig:excess}, left). Without the gauge field each would have weight $\kappa^2$
+whatever $h$ is, and the sum over $h$ would diverge. The decay of $W$ is what controls them.
+\end{example}
+
+\begin{lemma}\label{lem:decay}
+\phantomsection\label{n:c1}$0\le W(C)\le\tanh(4\beta)^{|C|/13}$. Hence $W(C)\le e^{-\delta|C|}$ with $\delta\ge c_1e^{-8\beta}$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:16}A link shares a plaquette with at most $12$ others, so $C$ contains a set $I$ of at least $|C|/13$ links no two of
+which lie on a common plaquette (\cref{fig:indep}). Given all other variables, the $s_l$ with $l\in I$ are independent
+and each has a mean of modulus at most $\tanh4\beta$.
+\end{proof}
+\begin{figure}[ht]\centering
+\input{figs/f09}
+\caption{A set of links of a loop (thick), no two on a common plaquette.}\label{fig:indep}
+\end{figure}
+
+\phantomsection\label{n:09}From here on $\delta=-\tfrac1{13}\log\tanh4\beta$. The next lemma replaces the usual small parameter: loops of small
+excess are long but simple.
+
+\begin{lemma}\label{lem:count}
+\phantomsection\label{n:cK}There are $c,K$ such that for $\kappa\le c\,\delta$ and $\delta$ small the following holds, the sums running over loops
+$\gamma$ which use a link of $A$. For every time $t$,
+\[
+\sum_{\gamma\ \mathrm{visits}\ t}\kappa^{e_A(\gamma)}e^{-\delta|\gamma|/2}\le K\kappa^2/\delta^2,\qquad
+\sum_{\gamma\ \mathrm{begins\ at}\ t}\kappa^{e_A(\gamma)}e^{-\delta|\gamma|/2}\le K\kappa^2/\delta,
+\]
+where $\gamma$ visits $t$ if $t$ lies in the interval of times of its sites and begins at $t$ if this interval starts
+at $t$.
+\end{lemma}
+\begin{proof}
+Look at $\gamma$ time by time, over the interval of times it visits. Call a time \emph{plain} if $\gamma$ has no
+space-like link there, and a time step plain if $\gamma$ has exactly two time-like links at that step, one of them in
+\phantomsection\label{n:nu}$A$. Let $\nu=e_A(\gamma)$. Every step that is not plain carries at least two more time-like links of $\gamma$ off $A$
+than in $A$, and a plain step carries as many off as in. Hence the number of space-like links plus twice the number of
+steps that are not plain is at most $\nu$. So at most $\nu$ times and steps are not plain. The first and last times of the
+interval are not plain.
+
+A \emph{run} is a maximal stretch of consecutive plain times and steps containing at least one step; there are at most
+$\nu-1$ runs. During a run $\gamma$ consists of the line and of one straight segment at a fixed point $x\ne0$, because
+at a plain time the two time-like links at $x$ must continue each other. Shorten every run to a single step
+(\cref{fig:compress}). The result $\gamma'$ is a connected set of links of $\Z^3$, with at most $\nu$ space-like links,
+at most $2\nu$ time-like links at steps that are not plain, and at most $2(\nu-1)$ links from the runs. So $|\gamma'|\le
+5\nu$. The loop $\gamma$ is recovered from $\gamma'$, from the set of its steps that stand for runs and from the lengths
+$\ell_1,\dots,\ell_j\ge1$ of the runs, $j\le \nu-1$.
+
+A loop of excess $\nu$ using $A$ stays within distance $\nu$ of the line. So if it begins at $t$, it has a site at time $t$
+within distance $\nu$ of the line, and there are at most $(2\nu+1)^2$ places for that site. \phantomsection\label{n:K012}The number of connected sets of
+at most $5\nu$ links through it, together with a choice of steps among theirs, is at most $K_0^\nu$. Since
+$|\gamma|\ge2\sum\ell_i$, the sum over loops beginning at $t$ is at most
+\[
+\sum_{\nu\ge2}K_1^\nu\kappa^\nu\sum_{j\le \nu-1}\ \sum_{\ell_1,\dots,\ell_j\ge1}e^{-\delta\sum\ell_i}
+\le\sum_{\nu\ge2}(K_2\kappa)^\nu\delta^{-(\nu-1)}\le K\kappa^2/\delta .
+\]
+A loop visiting $t$ begins at $t-\tau$ with $0\le\tau\le5\nu+\sum\ell_i$. The extra factor $1+5\nu+\sum\ell_i$ costs one more
+power of $1/\delta$.
+\end{proof}
+\begin{figure}[ht]\centering
+\input{figs/f10}
+\caption{Shortening a run. Left: a loop with a long plain stretch. Right: the same loop with the stretch
+replaced by one step that remembers its length.}\label{fig:compress}
+\end{figure}
+
+Loops not using $A$ have $e_A(\gamma)=|\gamma|\ge4$. The sum of $\kappa^{|\gamma|}$ over those through a given site, or
+with a given plaquette in their bounding box, is $O(\kappa^4)$; in the second case the number of positions of the loop
+relative to the plaquette is of order $|\gamma|^3$.
+
+\section{Magnetic fluctuations}\label{sec:vortex}
+At $b=0$ the variables $f_p=s_{\partial p}$ form closed sets of plaquettes, with weight $e^{-2\beta|f|}$, and $s_C$ is
+the parity of the number of plaquettes of $f$ in a surface bounded by $C$. The smallest closed set is the set of the
+four plaquettes around one link (\cref{fig:small}); the next has six (\cref{fig:six}). The low temperature expansion
+\phantomsection\label{n:K2}\cite[Appendix A]{BN} gives, for $\beta$ large,
+\begin{equation}\label{eq:vortex}
+\log W(C)=-2\sum_X\Phi(X)\,1[X\text{ odd on }C],\qquad\sum_{X\ni p}|\Phi(X)|\,e^{(2\beta-c_2)\|X\|}\le K_2,
+\end{equation}
+\phantomsection\label{n:10}where $X$ runs over the clusters of connected closed plaquette sets of $\Z^3$, $\|X\|$ counts plaquettes with
+multiplicity, and ``$X$ odd on $C$'' means that $X$ meets a surface bounded by $C$ an odd number of times. The bound is what the criterion of \cite{KP}
+gives, since the number of connected sets of $m$ plaquettes containing a given plaquette grows at most exponentially
+in $m$.
+\begin{figure}[ht]\centering
+\input{figs/f07}
+\caption{The smallest closed plaquette set, around a time-like link of a charge path $\gamma$, drawn for $d=2$ on the dual lattice: each side of the orange square stands for a plaquette. It is odd on
+$\gamma$.}\label{fig:small}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f08}
+\caption{A closed set of six plaquettes around two parallel paths one lattice step apart. When the two paths
+are different loops it links both, and this is the smallest set that can. As in \cref{fig:small}, the six plaquettes are the sides of the orange rectangle.}\label{fig:six}
+\end{figure}
+
+\phantomsection\label{n:11}For loops $\gamma_1,\dots,\gamma_k$ with no common site let $m_X$ be the number of them on which $X$ is odd. By
+\eqref{eq:vortex},
+\begin{equation}\label{eq:split}
+W\Big(\bigcup\gamma_i\Big)=\prod_iW(\gamma_i)\,\prod_Xe^{J_X},\qquad J_X=2\Phi(X)\,\big(m_X-1[m_X\text{ odd}]\big).
+\end{equation}
+
+\begin{lemma}\label{lem:link}
+Let $X$ be odd on a loop $\gamma$. Then (i) a plaquette of $X$ lies in the bounding box of $\gamma$; (ii) a link of
+$\gamma$ lies in the bounding box of $X$ enlarged by one lattice spacing. (iii) If $m_X\ge2$ then $\|X\|\ge6$.
+\end{lemma}
+\begin{proof}
+(i) $\gamma$ bounds a surface inside its bounding box. (ii) The plaquette set of $X$, added mod $2$, is the coboundary
+\phantomsection\label{n:17}of a set $E$ of links within that enlarged box, and the parity is that of $|E\cap\gamma|$. (iii) The only clusters with
+$\|X\|<6$ are single coboundaries of one link, and a link belongs to at most one of the disjoint loops.
+\end{proof}
+
+\section{The polymer gas}\label{sec:polymer}
+\phantomsection\label{n:calX}Insert \eqref{eq:split} in $Z(A)$ and expand $\prod_Xe^{J_X}=\sum_{\mathcal X}\prod_{X\in\mathcal X}(e^{J_X}-1)$. A
+\phantomsection\label{n:12}\emph{composite} $q$ is a finite family of loops with no common site, together with a set of clusters each odd on at
+least two of them, connected through these incidences (\cref{fig:composite}). Two composites are \emph{compatible} if
+their loops have no common site and no cluster of one is odd on a loop of the other (\cref{fig:incompat}). The second
+condition is needed because $J_X$ depends on all the loops which $X$ links. With it,
+\[
+Z(A)=\sum_{\{q_1,q_2,\dots\}\ \mathrm{compatible}}\ \prod_iz_A(q_i),\qquad
+z_A(q)=\prod_{\gamma\in q}\kappa^{e_A(\gamma)}W(\gamma)\prod_{X\in q}(e^{J_X}-1).
+\]
+\begin{figure}[ht]\centering
+\input{figs/f11}
+\caption{A composite: two loops and a cluster $X$ odd on both.}\label{fig:composite}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f12}
+\caption{The two ways in which composites fail to be compatible.}\label{fig:incompat}
+\end{figure}
+
+We verify the Koteck\'y--Preiss condition \cite{KP}, $\sum_{q'\not\sim q}|z_A(q')|e^{a(q')+a'(q')}\le a(q)$, with
+\[
+a(q)=\sum_{\gamma\in q}\Big(\frac1{10}+\frac\delta8|\gamma|\Big)+\sum_{X\in q}\|X\|,\qquad
+a'(q)=\frac\delta8\sum_{\gamma\in q}|\gamma|+\sum_{X\in q}\|X\|,
+\]
+where $a'$ is a spare weight used for decay. The constant $1/10$ for each loop, however short, is what allows $\kappa$
+of the order of $\delta$.
+
+The exponent $J_X$ depends on the composite through $m_X$, and we first bound it by a quantity which does not. Every
+loop on which $X$ is odd has a site in the bounding box of $X$ enlarged by one spacing (\cref{lem:link}(ii)), and the
+\phantomsection\label{n:bJ}loops are disjoint, so $m_X$ is at most the number of sites of that box. Hence $|J_X|\le\bar J_X=K_3|\Phi(X)|\,\|X\|^3$,
+and $\bar J_X<1$ for large $\beta$ by \eqref{eq:vortex}. Put $w(\gamma)=\kappa^{e_A(\gamma)}W(\gamma)e^{1/10+\delta|\gamma|/4}$
+and $w(X)=(e^{\bar J_X}-1)\,e^{2\|X\|}$, so that
+$|z_A(q)|e^{a(q)+a'(q)}\le\prod_{\gamma\in q}w(\gamma)\prod_{X\in q}w(X)$.
+
+\begin{lemma}\label{lem:sums}
+\phantomsection\label{n:13}There is $c_0>0$ such that for $\beta$ large and $\kappa\le c_0e^{-8\beta}$ the following bounds hold, with
+$\epsilon_1=K(\kappa^2/\delta^2+\kappa^4)$, $\epsilon_2=Ke^{-12\beta}$ and $\epsilon_3=K(\kappa^2/\delta+\kappa^4)$,
+where $\epsilon_1\le1/20$ and $\epsilon_2,\epsilon_3\le\delta/32$. Write $\tilde w(\gamma)=w(\gamma)e^{\delta|\gamma|/8}$.
+First,
+\[
+\sum_{\gamma:\,X\text{ odd on }\gamma}\tilde w(\gamma)\le\epsilon_1\|X\|,\qquad
+\sum_{X\text{ odd on }\gamma,\ m_X\ge2}w(X)e^{\|X\|}\le\epsilon_2|\gamma|.
+\]
+Second, for a loop $\gamma$, the sum of $\tilde w(\gamma')$ over the loops $\gamma'$ sharing a site with $\gamma$ is at
+most $\epsilon_1+\epsilon_3|\gamma|$.
+\end{lemma}
+\begin{proof}
+Since $W(\gamma)\le e^{-\delta|\gamma|}$, we have $\tilde w(\gamma)\le2\kappa^{e_A(\gamma)}e^{-\delta|\gamma|/2}$. In the
+first bound a plaquette of $X$ lies in the bounding box of $\gamma$ by part (i) of \cref{lem:link}, so a loop using $A$
+visits the time of that plaquette; use the first sum of \cref{lem:count}, and the remark after it for the other loops.
+For the second bound, $w(X)\le2\bar J_Xe^{2\|X\|}$.
+Every $X$ in the sum has a link of $\gamma$ in its enlarged
+bounding box and $\|X\|\ge6$. For a given link, the number of places of a plaquette $p$ of $X$ is $O(\|X\|^3)$, so by
+translation invariance the sum is at most $K|\gamma|\sum_{X\ni p,\ \|X\|\ge6}|\Phi(X)|\,\|X\|^6e^{3\|X\|}$. By
+\eqref{eq:vortex} this is at most $K'|\gamma|\,e^{-12\beta}$. In the third bound, if $\gamma'$ uses $A$ and shares a
+site with $\gamma$, their intervals of times meet. So either $\gamma'$ visits the first time of $\gamma$, or it begins
+at one of the at most $|\gamma|$ later times of the interval of $\gamma$. \cref{lem:count} gives $\epsilon_1$ for the
+first kind and $|\gamma|\,K\kappa^2/\delta$ for the second. Loops not using $A$ through the sites of $\gamma$ contribute
+$|\gamma|\,O(\kappa^4)$. Finally $\delta$ is of order $e^{-8\beta}$, so $\kappa\le c_0\,e^{-8\beta}$ makes
+$\kappa/\delta$ small, and $e^{-12\beta}/\delta$ is small for large $\beta$.
+\end{proof}
+
+A composite has a spanning tree whose vertices are its loops and clusters (\cref{fig:tree}). The sum of the weights
+of rooted trees obeys a recursion: a loop carries any number of clusters odd on it, and a cluster any number of loops
+on which it is odd. By induction on the depth and \cref{lem:sums}, the sum of the trees below a loop $\gamma$ is at
+most $\tilde w(\gamma)$ and below a cluster $X$ at most $w(X)e^{\|X\|}$: a loop gets at most
+$w(\gamma)\exp(\epsilon_2|\gamma|)$ and a cluster at most $w(X)\exp(\epsilon_1\|X\|)$. Now let $q'$ be incompatible
+with $q$. Then, for a loop $\gamma$ of $q$, either a loop of $q'$ shares a site with $\gamma$ or a cluster of $q'$ is odd
+on $\gamma$; or, for a cluster $X$ of $q$, a loop of $q'$ is one on which $X$ is odd. Rooting the tree of $q'$ at that
+loop or cluster and using \cref{lem:sums}, the left side of the condition is at most
+\[
+\sum_{\gamma\in q}\big(\epsilon_1+(\epsilon_2+\epsilon_3)|\gamma|\big)+\sum_{X\in q}\epsilon_1\|X\|\le a(q).
+\]
+\begin{figure}[ht]\centering
+\input{figs/f13}
+\caption{A spanning tree of a composite: circles are loops, squares are clusters.}\label{fig:tree}
+\end{figure}
+
+Therefore the cluster expansion of $\log Z(A)$ converges absolutely, uniformly in $\Lambda$ \cite{KP}. A cluster of
+composites covering a time interval of length $h$ has total spare weight at least $c\,\delta h$, because a cluster $X$
+reaches no further than a multiple of $\|X\|$. So the clusters through a given site that cover a time $h$ contribute
+$O(e^{-c\delta h})$.
+
+\section{Proof of the theorem}\label{sec:proof}
+\begin{proof}[Proof of \cref{thm:main}]
+(a) In $\log Z(P_n)-\log Z(\emptyset)$ all clusters cancel except those containing a loop that uses a link of $P_n$.
+A cluster whose loops lie in the time interval $(0,n)$ has the same weight for $P_n$ as for the whole time line, and
+the latter weights, like those for $\emptyset$, are invariant under time translations. Summing the differences per unit
+of time gives a number $p$, and by the exponential decay in the time extent the clusters that reach the ends contribute
+a constant $c$ up to $O(e^{-\eta n})$. The expansion converges uniformly in $\Lambda$, so we may let $\Lambda\to\Z^3$,
+and get $\log G(n)=n(\log\kappa+p)+c+O(e^{-\eta n})$. So $\lambda=\kappa e^p$ and $C_*=e^c$.
+
+(b) Since $T$ is positive, $G(n)=\int x^n\,d\mu(x)$ with $\mu$ the spectral measure of $\Omega$. By (a) the support of
+$\mu$ lies in $[0,\lambda]$ and $\mu(\{\lambda\})=\lim G(n)/\lambda^n=C_*>0$. So $\lambda$ is an eigenvalue. The vectors
+$s_B\Omega$, with $B$ a finite set of links at times $\ge0$, span a dense set, and
+$(s_B\Omega,T^ns_B\Omega)=\av{s_A}$, where $A$ is the symmetric difference of $P_n$, the reflection of $B$ and the
+translate of $B$ by $n$. Since $|C+A|\ge|C+P_n|-2|B|$, \cref{lem:loop} gives $(s_B\Omega,T^ns_B\Omega)\le
+\kappa^{-2|B|}G(n)$. So the spectral measure of $s_B\Omega$ lies in $[0,\lambda]$. The spectral subspace of
+$[0,\lambda]$ is closed and contains a dense set, hence $\|T\|\le\lambda$.
+\end{proof}
+
+\paragraph{More space dimensions.} The proof uses the dimension only through a few constants. In $d+1$ dimensions,
+$d\ge2$, a link lies in $2d$ plaquettes and shares a plaquette with at most $6d$ other links, so \cref{lem:decay} holds
+with $\delta=-\tfrac1{6d+1}\log\tanh2d\beta$, which is of order $e^{-4d\beta}$. In \cref{lem:count} there are
+$(2\nu+1)^d$ places for a site, and the powers $\|X\|^3$ and $|\gamma|^3$ become $\|X\|^{d+1}$ and $|\gamma|^{d+1}$. A
+closed plaquette set which links two disjoint loops is not the coboundary of a single link, so it has more than $2d$
+plaquettes, and one may take $\epsilon_2=Ke^{-(4d+2)\beta}$, still small compared with $\delta$. Hence the conclusions
+of \cref{thm:main} hold for the static charge in $d+1$ dimensions when $\beta\ge\beta_0(d)$ and
+$\kappa\le c_0(d)e^{-4d\beta}$. Conjecture 3.3.4 itself is stated in $2+1$ dimensions.
+
+\section{The group $\Z_N$}\label{sec:zn}
+We now treat every $N\ge2$, with the cosine action for both the gauge field and the matter. The argument is the one of
+\cref{sec:loops,sec:vortex,sec:polymer,sec:proof}, and we list what changes.
+
+\phantomsection\label{nz:model}In unitary gauge the variables are angles $\theta_l\in\frac{2\pi}N\Z/2\pi\Z$ on the
+oriented links, $\theta_{-l}=-\theta_l$, and the measure is proportional to
+$\exp\big(\beta\sum_p\cos\theta_{\partial p}+b\sum_l\cos\theta_l\big)$, where $\theta_{\partial p}$ is the oriented sum
+around $p$. Let $G(n)=\av{e^{i\theta(P_n)}}$, the links of $P_n$ being oriented upwards in time. \phantomsection\label{nz:h}For
+$k\in\Z_N$ let $h(k)$ be the $k$th Fourier coefficient of $t\mapsto e^{b\cos t}$ on $\frac{2\pi}N\Z/2\pi\Z$, divided by
+the coefficient with $k=0$, and let $|k|$ be the distance from $k$ to $0$ in $\Z_N$. Then $h(k)=h(-k)>0$, and for
+$0<b\le1$ one has $h(k)\le(K\kappa)^{|k|}$, where $\kappa=h(1)$. For $N=2$ this is $\kappa=\tanh b$.
+\phantomsection\label{nz:beta}Put $\beta_N=\beta(1-\cos\frac{2\pi}N)$, so that $\beta_2=2\beta$.
+
+\begin{theorem}\label{thm:zn}
+For every $N\ge2$ there are $\beta_0$ and $c_0>0$, depending on $N$, such that for all $\beta\ge\beta_0$ and
+$0<\kappa\le c_0e^{-4\beta_N}$ one has $G(n)=C_*\lambda^n(1+O(e^{-\eta n}))$ with $C_*,\eta>0$, and $\lambda=\|T\|$ is an
+eigenvalue of $T$. In particular the statement of Conjecture 3.3.4 of \cite{BN} is false for these couplings, with
+$\rho$ the vacuum and $\rho'$ one unit of electric charge.
+\end{theorem}
+
+\paragraph{The expansion.} A \emph{current} $C$ assigns $C_l\in\Z_N$ to every oriented link, with $C_{-l}=-C_l$, and it
+is closed if the net flux out of every site is zero. Write $\exp(b\cos\theta_l)$ as a constant times
+$\sum_kh(k)e^{ik\theta_l}$, and use that at $b=0$ the mean of $e^{i\sum_lk_l\theta_l}$ vanishes by gauge invariance unless
+$k$ is closed. With $A=P_n$, regarded as the current equal to $1$ on its links, this gives $G(n)=\kappa^nZ(P_n)/Z(\emptyset)$,
+where \phantomsection\label{nz:r}
+\[
+Z(A)=\sum_{C\ \mathrm{closed}}r_A(C)\,W(C),\qquad r_A(C)=\prod_l\frac{h(C_l-A_l)}{h(A_l)},\qquad
+W(C)=\av{e^{i\theta(C)}}_{b=0}.
+\]
+By Ginibre's inequalities \cite{Gi} $W(C)\ge0$, and the correlations increase with the boxes. A \emph{loop} is a
+connected component of the set where $C\ne0$, together with the values of $C$ on it. A link of $A$ on which $C=0$
+contributes $h(-1)/h(1)=1$, so $r_A$ factorises over the loops, and the \emph{excess}
+\[
+e_A(\gamma)=\sum_{l\notin A}|\gamma_l|+\sum_{l\in A}\big(|\gamma_l-1|-1\big)
+\]
+adds over them.
+
+\paragraph{Excess.} Consider the time step from $k$ to $k+1$ and a loop $\gamma$ with a time-like link in it. The values
+of $\gamma$ on the time-like links of the step add up to $0$. Let $a$ be the value on the link of $A$ and $\Sigma$ the sum
+of $|\gamma_l|$ over the other links; the step contributes $|a-1|-1+\Sigma$. If $a=0$, at least two other values are not
+zero and the contribution is at least $2$. If $a=1$, then $\Sigma\ge1$, with equality only when a single other link
+carries $-1$, and the contribution is $\Sigma-1\ge0$. Otherwise $\Sigma\ge|a|$ and $|a|+|a-1|\ge2$, so the contribution
+is at least $1$. Call the step \emph{plain} if the contribution is $0$: then $\gamma$ consists, at that step, of the link
+of $A$ with the value $1$ and one other link with the value $-1$, and the factor which the two give to $r_A$ is
+$\frac{h(0)}{h(1)}\cdot h(-1)=1$ exactly. Each space-like link costs at least $1$, and a loop using a link of $A$ has at
+least two of them, because the net flux out of a column of sites is zero. Hence $e_A(\gamma)\ge2$.
+
+\paragraph{Counting.} Runs of plain times and steps are shortened as in \cref{lem:count}: at a plain time the current is
+conserved at the point where the second segment stands, so the segment does not move. A step which is not plain and
+contributes $\epsilon\ge1$ carries at most $\epsilon+2$ time-like links, so the shortened loop has at most $6\nu$ links,
+$\nu=e_A(\gamma)$, with at most $(N-1)^{6\nu}$ choices of the values. Apart from the plain steps, which give factors $1$, at
+most $6\nu$ links enter $r_A(\gamma)$, and $|r_A(\gamma)|\le(K\kappa)^{\nu}$ with $K$ depending on $N$. A loop which does not
+use $A$ has $|r_A(\gamma)|\le(K\kappa)^{\nu}$ with $\nu\ge4$. So the two bounds of \cref{lem:count} and the $O(\kappa^4)$ bounds
+after it hold.
+
+\paragraph{Decay.} Given the other variables, a link variable $\theta_l$ has a law proportional to
+$\exp(R\cos(\theta_l+\varphi))$ with $R\le4\beta$. The two most likely values have weights in a ratio of at least
+$e^{-R(1-\cos 2\pi/N)}\ge e^{-4\beta_N}$, so $|\mathbb E\,e^{ik\theta_l}|\le1-c_Ne^{-4\beta_N}$ with a constant $c_N>0$, for
+$k\ne0$. The independent set of \cref{lem:decay} then gives $W(\gamma)\le e^{-\delta|\gamma|}$, where $|\gamma|$ is the
+number of links of $\gamma$ and $\delta$ is a constant times $e^{-4\beta_N}$.
+
+\paragraph{Magnetic fluctuations.} \phantomsection\label{nz:zeta}The variables $\theta_{\partial p}$ form closed
+$\Z_N$ flux configurations, and the low temperature expansion \cite[Appendix A]{BN}, \cite{KP} gives
+\[
+\log W(C)=\sum_X\Phi(X)\,\big(\zeta_X(C)-1\big),\qquad\sum_{X\ni p}|\Phi(X)|\,e^{(\beta_N-c_2)\|X\|}\le K_2,
+\]
+where $\zeta_X(C)$ is the linking phase of the flux cluster $X$ with $C$, a root of unity with
+$\zeta_X(\bigcup\gamma_i)=\prod_i\zeta_X(\gamma_i)$. Hence $W(\bigcup\gamma_i)=\prod_iW(\gamma_i)\prod_Xe^{J_X}$ with
+$J_X=\Phi(X)\big(\prod_i\zeta_i-1-\sum_i(\zeta_i-1)\big)$, $\zeta_i=\zeta_X(\gamma_i)$. It vanishes unless the number
+$m_X$ of loops with $\zeta_i\ne1$ is at least two, and $|J_X|\le4|\Phi(X)|\,m_X$. \Cref{lem:link} holds with ``$X$ odd on
+$\gamma$'' replaced by $\zeta_X(\gamma)\ne1$. For part (iii), a connected closed flux configuration with fewer than six
+excited plaquettes is the coboundary of a single link: on the dual lattice it is a closed current on fewer than six
+links of $\Z^3$, so it sits on one unit square and is constant there. A single link lies on at most one of the loops, and
+two such configurations together have eight plaquettes. So $m_X\ge2$ implies $\|X\|\ge6$.
+
+\begin{proof}[Proof of \cref{thm:zn}]
+The polymer gas of \cref{sec:polymer} is formed as before, with $r_A(\gamma)$ in the place of
+$\kappa^{e_A(\gamma)}$ in the activities, which are now complex. The criterion of \cite{KP} concerns $|z_A(q)|$. In \cref{lem:sums} we have
+$\delta$ of order $e^{-4\beta_N}$ and $\epsilon_2=Ke^{-6\beta_N}$, so $\epsilon_2/\delta$ is small for large $\beta$,
+while $\kappa\le c_0e^{-4\beta_N}$ makes $\kappa/\delta$ small. Part (a) of the proof of \cref{thm:main} then gives the
+asymptotics, the constants being real since $G(n)>0$. For part (b), $T$ is positive, and the vectors
+$v_B=e^{i\theta(B)}\Omega$, with $B$ a finite current at times $\ge0$, span a dense set. The correlation
+$(v_B,T^nv_B)$ is $\av{e^{i\theta(A)}}$ for a set of values $A$ which differs from
+$P_n$ on at most $2|B|$ links. Since $h>0$ and $W\ge0$, replacing $h(C_l-A_l)$ by $h(C_l-(P_n)_l)$ on those links costs at
+most a factor $(\max h/\min h)^{2|B|}$, which does not depend on $n$. So the correlation is at most a constant times
+$G(n)$, and we conclude as before.
+\end{proof}
+
+\paragraph{Two units of charge.} For $q=\pm2$ and $N\ge5$ the cheapest configurations at a time step are two dynamical
+charges on one link or on two links, with weights $h(2)\approx\kappa^2/2$ and $h(1)^2=\kappa^2$. They differ by a factor
+of two at every step, so no factor $1$ appears and the argument does not apply; see \cref{sec:open}.
+
+\section{Magnetic charges}\label{sec:magnetic}
+\phantomsection\label{n:mag}The conjecture of Barata and Nill is stated for charges which have an electric and a
+magnetic part \cite{BN}. The magnetic case follows from the electric one, because the argument of \cref{sec:zn} uses very
+little about the cosine action.
+
+Let $t=2\pi/N$, let $P_n$ be a time-like path of length $n$ on the dual lattice, and let $S_n$ be the set of the $n$
+plaquettes which it pierces (\cref{fig:dualstring}). The disorder string of Fradkin and Susskind \cite{FS} is
+\[
+G_m(n)=\Big\langle\prod_{p\in S_n}\exp\big(\beta\cos(\theta_{\partial p}+t)-\beta\cos\theta_{\partial p}\big)\Big\rangle,
+\]
+taken as the limit of boxes with the boundary conditions dual to those of \cref{sec:zn}. Its ends are a monopole and an
+antimonopole.
+
+\begin{figure}[ht]\centering
+\input{figs/dualstring}
+\caption{The disorder string: the flux through each plaquette pierced by the dual path is shifted
+by one unit.}\label{fig:dualstring}
+\end{figure}
+
+\begin{theorem}\label{thm:magnetic}
+\phantomsection\label{n:b0}For every $N\ge2$ there are $b_0>0$ and $c_0>0$, depending on $N$, such that for $0<b\le b_0$ and
+$e^{-\beta_N}\le c_0\kappa^4$ one has $G_m(n)=C_*\lambda^n(1+O(e^{-\eta n}))$ with $C_*,\eta>0$, and $\lambda$ is an
+eigenvalue, equal to the norm, of the transfer matrix of the dual model with one external charge.
+\end{theorem}
+
+\phantomsection\label{n:tm}Barata and Nill define the transfer matrix with an external magnetic charge \cite[(3.7)]{BN} as
+$Z^{1/2}TZ^{1/2}$, where $T=e^{A/2}e^{B}e^{A/2}$ and $A$, $B$ are its potential and kinetic parts, and $Z$ is the
+operator of multiplication by the ratio of the shifted to the unshifted weight of one spatial plaquette. Since $Z$ commutes with $A$, this matrix is
+$XX^*$ with $X=(Ze^{A})^{1/2}e^{B/2}$, while $X^*X=e^{B/2}Ze^{A}e^{B/2}$ is the transfer matrix of the dual model with
+one external charge. The two have the same norm, and an eigenvector of one with a non-zero eigenvalue gives an
+eigenvector of the other with the same eigenvalue. So \cref{thm:magnetic} says that \cite[Conjecture 3.3.4]{BN} also
+fails for a purely magnetic charge.
+
+\begin{proof}
+For $N\le4$ the dual of a cosine weight is again a cosine weight, so the statement is \cref{thm:zn} applied to the dual
+model, with the same conditions on the couplings. Let $N\ge5$.
+
+\phantomsection\label{n:dual}\emph{Duality.} Write $\exp(\beta\cos x)=\sum_mF(m)e^{imx}$ and $\exp(b\cos y)=\sum_k\tilde h(k)e^{iky}$ on $t\Z/2\pi\Z$,
+insert both expansions and sum over the link angles. The sum forces $k_l$ to equal, up to sign, the number
+$(\partial m)_l$, where $\partial m$ is the coboundary of the plaquette variables. So the partition function is a
+constant times
+$\sum_m\prod_pF(m_p)\prod_l\tilde h((\partial m)_l)$. On the dual lattice plaquettes become links, and $\phi=tm$ is the
+gauge field of a second $\Z_N$ Higgs model in unitary gauge, with link weight $F$ and plaquette weight $\tilde h$. The shift
+by $t$ on $S_n$ produces the factor $\prod_{p\in S_n}e^{imt}$. Hence $G_m(n)$ is the string correlation $G(n)$ of the dual
+model. Its link weights have the Fourier coefficients
+\[
+\phantomsection\label{n:hs}h^*(k)=e^{-\beta(1-\cos kt)},\qquad\kappa^*=h^*(1)=e^{-\beta_N},
+\]
+and a dual plaquette with flux $k$ has the relative weight $h(k)\le(K\kappa)^{|k|}$.
+
+\emph{What the argument of \cref{sec:zn} uses.} First, $h^*(k)=h^*(-k)>0$ and $h^*(k)\le(\kappa^*)^{|k|}$. The second
+property says $1-\cos kt\ge|k|(1-\cos t)$ for $|k|\le N/2$: for $|k|=2$ the ratio is $2(1+\cos t)\ge2$, and for
+$|k|\ge3$, with $x=\pi/N$, one has $\sin|k|x\ge2|k|x/\pi\ge(2|k|/\pi)\sin x$, so the ratio is at least
+$4k^2/\pi^2\ge|k|$. Second, the Wilson loops of the dual pure gauge theory are non-negative by Ginibre's inequalities
+\cite{Gi}, since the dual plaquette weight has the non-negative Fourier coefficients $e^{b\cos(\cdot)}$. Third, a single
+loop decays: given the other variables, the law of a dual link variable is proportional to the product of the weights of
+the four plaquettes around it, changing the variable by one unit changes each flux by one unit, and
+$h(k\pm1)\ge cb\,h(k)$. So the most likely value and a neighbour of it have probabilities in a ratio of at least $(cb)^4$, and
+$W(\gamma)\le e^{-\delta^*|\gamma|}$ with $\delta^*$ a constant times $\kappa^4$. Fourth, for small $b$ the expansion of
+$\log W(C)$ in clusters of dual flux configurations converges, with
+$\sum_{X\ni p}|\Phi(X)|e^{(\log(1/\kappa)-c)\|X\|}\le K$; a flux configuration with fewer than six plaquettes is the
+coboundary of a single link, so the interaction between loops is of size $\epsilon_2=K\kappa^6$, and
+$\epsilon_2/\delta^*\to0$. Fifth, the matter is weak compared with the decay rate: $\kappa^*\le c_0\delta^*$ is the
+hypothesis $e^{-\beta_N}\le c_0\kappa^4$.
+
+With $h^*$ for $h$ and $\delta^*$ for $\delta$, the counting of loops, the polymer gas and both parts of the proof in
+\cref{sec:zn} apply, with one change. There the infinite volume limit was taken by Ginibre's monotonicity of the
+correlations in the box; for the dual weights it follows instead from the two expansions, which converge uniformly in the
+volume. In the second part one uses $h^*>0$, $W\ge0$ and that the transfer matrix of the dual
+model is positive, both of its weights having non-negative Fourier coefficients.
+\end{proof}
+
+The ranges of the two theorems are disjoint parts of the free charge phase (\cref{fig:tworegions}): the electric charge is
+bound when the matter coupling is much smaller than the density of vortices, the magnetic charge when the weight $e^{-\beta_N}$ of a vortex is much smaller than $\kappa^4$. Whichever of the two
+excitations is much heavier than the fluctuations of the other is bound.
+
+\begin{figure}[ht]\centering
+\input{figs/tworegions}
+\caption{The two ranges of couplings for $N=5$, drawn with all constants equal to one. The
+theorems need in addition $\beta$ large and $b$ small.}\label{fig:tworegions}
+\end{figure}
+
+\section{The one-particle picture and a numerical test}\label{sec:picture}
+This section is not part of the proof.
+\subsection{A particle in a potential}
+By \cref{sec:loops} a path of the dynamical charge gets a factor $\kappa$ per link, and by \cref{sec:vortex} the
+magnetic fluctuations give it, per time step, the factor $e^{-2e^{-8\beta}}$ for each of the two charges when they are
+apart, and nothing when they coincide. \phantomsection\label{n:14}So to leading order the charge is a particle on $\Z^2$ with
+\begin{equation}\label{eq:H}
+H=U\,(1-\delta_{x,0})-\kappa\,\mathcal A,\qquad U=4e^{-8\beta},
+\end{equation}
+where $\mathcal A$ is the adjacency matrix (\cref{fig:pot}) and the energy is $-\log(\lambda_{\rm
+charged}/(\kappa\,\lambda_{\rm vac}))$. An attractive potential at one point of $\Z^2$ binds for every strength. So
+\eqref{eq:H} predicts a bound state for all small $\kappa$ at large $\beta$, not only for $\kappa\le c_0e^{-8\beta}$,
+with binding energy close to $32\,\kappa\,e^{-4\pi\kappa/U}$ when $\kappa\gg U$ (\cref{fig:binding}). The wave
+function spreads out as $\kappa/U$ grows (\cref{fig:profile}), and $G(n)/\lambda^n$ tends to the weight of the bound
+state at the origin instead of decaying like $1/n$ (\cref{fig:string}). In $3+1$ dimensions a link lies in six
+plaquettes, $U=4e^{-12\beta}$, and the particle on $\Z^3$ binds only for $\kappa<0.2527\,U$ (\cref{fig:three}).
+\begin{figure}[ht]\centering
+\input{figs/f17}
+\caption{The potential of \eqref{eq:H}: zero on the static charge and $U$ elsewhere.}\label{fig:pot}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f24}
+\caption{Binding energy in \eqref{eq:H} on $\Z^2$ divided by $\kappa$, computed from the lattice Green
+function, and its asymptotic form.}\label{fig:binding}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f26}
+\caption{Bound state amplitude along a lattice axis for three values of $\kappa/U$.}\label{fig:profile}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f27}
+\caption{$G(n)/\lambda^n$ in the particle model. Without potential it decays like $1/(4\pi\kappa n)$;
+with it, it tends to the weight of the bound state at the origin (dashed).}\label{fig:string}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f25}
+\caption{The same particle on $\Z^3$: the bound state disappears at a finite ratio $\kappa/U$.}\label{fig:three}
+\end{figure}
+
+\subsection{Small lattices}
+On a finite grid the potential has to include every closed flux configuration of lowest order. \phantomsection\label{n:18}A set $S$ of sites
+gives the time-like plaquettes over the links leaving $S$; call the set of these links a \emph{cut}. Then $V(x)$ is
+$2\sum e^{-2\beta|\text{cut}|}$ over the connected cuts that separate $x$ from the static charge. On a $3\times3$ grid
+with open boundary there are, for an edge site, four cuts of three links (\cref{fig:cuts}), and counting only the
+single-site cut underestimates the potential several times. The resulting potential is shown in \cref{fig:pot33}.
+\begin{figure}[ht]\centering
+\input{figs/f18}
+\caption{The four cuts of three links separating an edge site (blue) from the centre (red) on the
+$3\times3$ grid. Circled sites form the side of the blue site; dashed links are the cut.}\label{fig:cuts}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f19}
+\caption{The potential $1000\,V(x)$ on the $3\times3$ grid at $\beta=1.5$, static charge in the middle.}\label{fig:pot33}
+\end{figure}
+
+We compare \phantomsection\label{n:HV}$H=V-\kappa\mathcal A$ with the exact transfer matrix of the $2+1$ dimensional model on the same grid. In
+unitary gauge the states are functions of the signs on the spatial links. Summing over the time-like variables gives a
+kernel that is diagonal in the Walsh basis, with entries proportional to $(\tanh\beta)^{|A|}\kappa^{|\partial A|}$ for
+the vacuum and $(\tanh\beta)^{|A|}\kappa^{|\partial A+\{0\}|}$ with the static charge, $A$ running over sets of links
+\phantomsection\label{n:15}and $\partial A$ being the set of sites of odd degree in $A$. So $T$ is applied with two fast Walsh transforms, and the
+leading eigenvalues follow by Lanczos iteration; the kernel agrees with direct summation to about $10^{-14}$. The
+\phantomsection\label{n:En}levels $E_n$ are $-\log$ of the ratio of an eigenvalue to the largest vacuum eigenvalue, plus $\log\kappa$. There is no
+free parameter in the comparison. \cref{fig:levels,fig:error,fig:kappa,fig:wide} show the result. The difference between
+exact and model levels falls about like $e^{-6\beta}$, the order of the first neglected flux configurations, down to
+the terms of order $\kappa^2$ which the model drops.
+\begin{figure}[ht]\centering
+\input{figs/f20}
+\caption{Excitation energies $E_n-E_0$ on the $3\times3$ grid at $\kappa=10^{-3}$: exact (points) and
+particle model (lines).}\label{fig:levels}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f21}
+\caption{Largest difference between the nine exact and model levels on the $3\times3$ grid at
+$\kappa=10^{-3}$.}\label{fig:error}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f22}
+\caption{The nine charged levels on the $3\times3$ grid at $\beta=2$ against $\kappa$: exact (circles) and
+model (lines).}\label{fig:kappa}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f23}
+\caption{The six lowest charged levels on a $4\times3$ grid (seventeen link variables) at $\kappa=10^{-3}$:
+exact against model.}\label{fig:wide}
+\end{figure}
+
+\section{A measurement}\label{sec:experiment}
+The Hamiltonian version of the model is the toric code in a magnetic field. Charges and flux strings of the $\Z_2$
+theory have been followed in time on a superconducting processor \cite{Cochran}. A static charge can be prepared by
+holding one vertex term with the opposite sign (\cref{fig:device}). The field which moves charges plays the role of
+$\kappa$; the field which creates fluxes dresses a charge, and we expect the difference in energy between separated and
+coinciding charges to appear at fourth order in it, from the four moves that take a flux around one vertex. A weak
+periodic drive on the links at the static vertex moves the dynamical charge off the static one, and the absorption
+spectrum should show a sharp line below a continuum (\cref{fig:response}). The binding energy is small at weak fields,
+so this needs low temperature and a moderate flux field; we have not estimated what a given device can resolve.
+\begin{figure}[ht]\centering
+\input{figs/f28}
+\caption{Qubits on the links, one static charge, and a drive at its vertex.}\label{fig:device}
+\end{figure}
+\begin{figure}[ht]\centering
+\input{figs/f29}
+\caption{Response at the static vertex in the particle model with $U=2.5\kappa$, broadened by
+$0.06\kappa$: a bound state line below the continuum edge.}\label{fig:response}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Is $\|T\|$ an eigenvalue for $\kappa$ much larger than $e^{-8\beta}$, as the particle picture suggests for all
+small $\kappa$? The expansion above needs $\kappa\ll\delta$ because it treats the potential of \eqref{eq:H} as strong
+compared with the motion. For $\kappa\gg\delta$ the particle is bound only weakly, over a distance which grows like an
+exponential of $\kappa/\delta$, and the expansion has to start from the particle and not from the loops.
+\item Which other charges bind? One unit binds for every $N$ (\cref{thm:zn}). For two units the answer should
+depend on the matter action and on the size of $\kappa$. With the cosine action and $N\ge5$, two dynamical charges on
+one link carry about half the weight of two charges on different links, so the second is pushed off the static site and
+the factor $1$ of \cref{sec:zn} is lost. A flux configuration of six plaquettes around two neighbouring parallel links
+still attracts it to the sites next to the static charge, since the two carry opposite currents, with a strength of
+order $e^{-6\beta_N}$. So one expects a ground vector when $\kappa$ is much smaller than $e^{-6\beta_N}$, the second
+charge sitting next to the static one, and none when $\kappa$ is much larger than that but still small compared with
+$e^{-4\beta_N}$, because a weak attraction next to a repulsive site does not bind a fast particle in two space
+dimensions. This is a heuristic. One unit of magnetic charge is treated in \cref{sec:magnetic}; several magnetic units are
+open.
+\item In $3+1$ dimensions, is there a transition in $\kappa/U$ at which the bound state disappears, as
+\cref{fig:three} suggests? Both sides of it would lie in the region where the bulk free energy is analytic, and
+it would be the transition in $G(n)$ between pure exponential and power corrected decay. In $2+1$ dimensions the
+particle picture predicts no transition: a bound state for all small $\kappa$. For a line of strengthened couplings
+in a ferromagnetic Potts model, Ott and Velenik \cite[Theorem 1.2]{OV} proved the analogous dichotomy: the
+correlation length along the line changes for every strength of the defect in lattice dimensions two and three, and
+only above a threshold from dimension four on. Here the lattice dimension is $d+1$, the magnetic fluctuations play
+the part of the defect, and their methods are a natural place to start.
+\item For the Hamiltonian in small fields, compute the constant in the fourth order potential and prove that the bound
+state exists when the moving field is much larger than the fourth power of the flux field. There \eqref{eq:H} gives an
+exponentially small binding energy, which a perturbative argument does not see.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs are distributed with the source: \texttt{transfer.py}, \texttt{run\_checks.py},
+\texttt{data.py}, \texttt{figures.py} and \texttt{magnetic\_figures.py}. They compute the exact
+transfer matrix, the particle model and all figures, need NumPy and SciPy, and run in a few minutes
+on a laptop.
+
+\begin{sloppypar}
+The programs are also at \url{https://github.com/yspennstate/static-charge-zn-lattice-higgs}.
+Math Brain, a shared record of claims and proofs,
+is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research
+Partnership. Computational resources were provided in part by Google Cloud through its education credits program
+(credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding
+declaration above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6
+(Anthropic) produced the statements, proofs, computations and text of this paper under the author's direction. Further
+agents running Claude (Anthropic) read drafts of the paper; one that did not write it checked the proofs. The
+question is that of Barata and Nill \cite{BN}, the quantity studied is that of Bricmont and Fr\"ohlich \cite{BF},
+positivity and monotonicity are Griffiths' inequalities in the form given by Ginibre \cite{Gi},
+and the argument uses the cluster expansion criterion of Koteck\'y and Preiss \cite{KP}. The author directed the work and decides on its dissemination. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{BN} J.~C.~A. Barata and F. Nill, \emph{Dyonic sectors and intertwiner connections in $(2+1)$-dimensional
+lattice $\Z_N$ Higgs models}, Comm. Math. Phys. 191 (1998), 409--466. \href{https://arxiv.org/abs/hep-th/9612007}
+{arXiv:hep-th/9612007}.
+\bibitem{BF} J. Bricmont and J. Fr\"ohlich, \emph{An order parameter distinguishing between different phases of lattice
+gauge theories with matter fields}, Phys. Lett. B 122 (1983), 73--77.
+\bibitem{BF87} J. Bricmont and J. Fr\"ohlich, \emph{Statistical mechanical methods in particle structure analysis of
+lattice field theories}, Nuclear Phys. B 280 (1987), 385--444.
+\bibitem{Cochran} T.~A. Cochran, B. Jobst, E. Rosenberg et al., \emph{Visualizing dynamics of charges and strings in $(2+1)$D lattice gauge
+theories}, Nature 642 (2025), 315--320.
+\bibitem{FM83} K. Fredenhagen and M. Marcu, \emph{Charged states in $\Z_2$ gauge theories}, Comm. Math. Phys. 92
+(1983), 81--119.
+\bibitem{FM86} K. Fredenhagen and M. Marcu, \emph{Confinement criterion for QCD with dynamical quarks}, Phys. Rev.
+Lett. 56 (1986), 223--224; preprint DESY 85-008.
+\bibitem{Fo} M.~P. Forsstr\"om, \emph{Ornstein--Zernike decay of Wilson line observables in the free phase of the
+$\Z_2$ lattice Higgs model}, \href{https://arxiv.org/abs/2504.10909}{arXiv:2504.10909} (2025).
+\bibitem{FoP} M.~P. Forsstr\"om, \emph{Pure perimeter laws for Wilson lines observables},
+\href{https://arxiv.org/abs/2409.20085}{arXiv:2409.20085} (2024).
+\bibitem{FS} E. Fradkin and L. Susskind, \emph{Order and disorder in gauge systems and magnets}, Phys. Rev. D 17 (1978), 2637--2658.
+\bibitem{Gi} J. Ginibre, \emph{General formulation of Griffiths' inequalities}, Comm. Math. Phys. 16 (1970), 310--328.
+
+\bibitem{KP} R. Koteck\'y and D. Preiss, \emph{Cluster expansion for abstract polymer models}, Comm. Math. Phys. 103
+(1986), 491--498.
+\bibitem{OV} S. Ott and Y. Velenik, \emph{Potts models with a defect line}, Comm. Math. Phys. 362 (2018),
+55--106. \href{https://arxiv.org/abs/1706.09130}{arXiv:1706.09130}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Table of notation}\phantomsection\label{app:notation}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{.22\textwidth}p{.37\textwidth}p{.17\textwidth}p{.13\textwidth}@{}}
+\toprule
+symbol & meaning & first used in & page\\
+\midrule
+\endhead
+$\Z^3$ & the lattice $\Z^2\times\Z$, the last coordinate being time & \cref{sec:model} & \pageref{n:02}\\
+$q_\rho$, $T_\rho(\rho')$ & total charge, transfer matrix with external charge & \cref{sec:intro} & \pageref{n:01}\\
+$s_l$, $s_A$, $s_{\partial p}$ & link sign, product over $A$, plaquette product & \cref{sec:model} & \pageref{n:02}\\
+$\beta$, $b$, $\kappa=\tanh b$ & gauge and matter couplings & \cref{sec:model} & \pageref{n:03}\\
+$\av{\cdot}$, $\Omega$ & infinite volume expectation, vacuum vector & \cref{sec:model} & \pageref{n:04}\\
+$P_n$, $G(n)$, $T$ & static string, its correlation, transfer matrix & \cref{sec:model} & \pageref{n:05}\\
+$C_*$, $\lambda$, $\eta$ & constants of \cref{thm:main} & \cref{sec:model} & \pageref{n:06}\\
+$\beta_0$, $c_0$ & thresholds on the couplings in the theorems & \cref{sec:model} & \pageref{n:06}\\
+$c$, $c_1$, $K$ & positive constants of the loop estimates & \cref{sec:loops} & \pageref{n:c1}, \pageref{n:cK}\\
+$b_0$ & threshold on the matter coupling, magnetic case & \cref{sec:magnetic} & \pageref{n:b0}\\
+$T_0$, $Q_H(0)$ & vacuum transfer matrix, Higgs field at the origin & \cref{sec:model} & \pageref{n:T0}\\
+$\Lambda$, $M$, $W_M$, $W$ & boxes and Wilson loops at $b=0$ & \cref{sec:loops} & \pageref{n:07}\\
+$C$, $\gamma$, $e_A$, $\nu$, $Z(A)$ & cycle, loop, excess (also written $\nu$), loop sum & \cref{sec:loops} & \pageref{n:eA}, \pageref{n:nu}\\
+$I$ & set of links of $C$ no two of which lie on a common plaquette & \cref{sec:loops} & \pageref{n:16}\\
+$\delta$ & decay rate of Wilson loops & \cref{sec:loops} & \pageref{n:09}\\
+$E$ & set of links whose coboundary is the plaquette set of a cluster & \cref{sec:vortex} & \pageref{n:17}\\
+$X$, $\Phi(X)$, $\|X\|$ & flux cluster, its weight and size & \cref{sec:vortex} & \pageref{n:10}\\
+$m_X$, $J_X$, $\bar J_X$ & loops linked, their coupling, its bound & \cref{sec:vortex}, \cref{sec:polymer} & \pageref{n:11}, \pageref{n:bJ}\\
+$q$, $q'$, $z_A(q)$, $a$, $a'$, $w$ & composites, activity, weights & \cref{sec:polymer} & \pageref{n:12}\\
+$\epsilon_1$, $\epsilon_2$, $\epsilon_3$, $\tilde w$ & bounds on the linking sums & \cref{sec:polymer} & \pageref{n:13}\\
+$H$, $U$, $\mathcal A$, $E_n$, $V$ & particle model & \cref{sec:picture} & \pageref{n:14}, \pageref{n:HV}, \pageref{n:En}\\
+$S$ & set of sites, which gives a cut in the small-lattice computation & \cref{sec:picture} & \pageref{n:18}\\
+$\partial A$ & sites of odd degree in $A$ & \cref{sec:picture} & \pageref{n:15}\\
+$\theta_l$, $G(n)$ & $\Z_N$ link angle, its string correlation & \cref{sec:zn} & \pageref{nz:model}\\
+$h(k)$, $\kappa$, $|k|$ & link weights of $\Z_N$, distance to $0$ & \cref{sec:zn} & \pageref{nz:h}\\
+$\beta_N$ & effective gauge coupling of $\Z_N$, $\beta(1-\cos 2\pi/N)$ & \cref{sec:zn} & \pageref{nz:beta}\\
+$r_A(C)$ & relative weight of a current & \cref{sec:zn} & \pageref{nz:r}\\
+$\zeta_X$ & linking phase of a flux cluster & \cref{sec:zn} & \pageref{nz:zeta}\\
+$N$, $t=2\pi/N$ & order of $\Z_N$ and its angle; $N\ge5$ in the second magnetic statement & \cref{sec:magnetic} & \pageref{n:mag}\\
+$G_m(n)$, $P_n$, $S_n$ & disorder string, dual path, pierced plaquettes & \cref{sec:magnetic} & \pageref{n:mag}\\
+$h^*$, $\kappa^*$, $\delta^*$ & dual matter weights and decay rate & \cref{sec:magnetic} & \pageref{n:hs}\\
+$K_0$, $K_1$, $K_2$ & constants in the count of loops through a time slice & \cref{sec:loops} & \pageref{n:K012}\\
+$K_2$, $c_2$ & constants in the bound on the flux cluster weights & \cref{sec:vortex} & \pageref{n:K2}\\
+$K_3$ & constant in the bound $\bar J_X$ & \cref{sec:polymer} & \pageref{n:bJ}\\
+$\mathcal X$ & family of clusters in the expansion of the product of $e^{J_X}$ & \cref{sec:polymer} & \pageref{n:calX}\\
+$F$, $\tilde h$ & Fourier coefficients of the two $\Z_N$ weights in the duality & \cref{sec:magnetic} & \pageref{n:dual}\\
+$Z^{1/2}TZ^{1/2}$, $A$, $B$, $X$ & transfer matrix with a magnetic charge, its potential and kinetic parts, its factor & \cref{sec:magnetic} & \pageref{n:tm}\\
+\bottomrule
+\end{longtable}
+
+\end{document}
